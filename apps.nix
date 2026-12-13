@@ -1,29 +1,40 @@
 { config, pkgs, ... }:
 
 {
-  # 1. Разрешаем установку несвободных программ (Chrome, VS Code, Steam)
+  # Разрешаем установку несвободных программ (Chrome, VS Code, Steam)
   nixpkgs.config.allowUnfree = true;
 
-  # 2. Системные модули для программ
-  programs.firefox.enable = true;
+  # Включение демона LACT
+  services.lact.enable = true;
 
-  programs.steam = {
-    enable = true;
-    remotePlay.openFirewall = true;
-    localNetworkGameTransfers.openFirewall = true;
+  # Постоянные пути для разных версий Java (для Legacy Launcher и Minecraft)
+  environment.etc = {
+    "jdks/java8".source = "${pkgs.jdk8}";
+    "jdks/java17".source = "${pkgs.jdk17}";
+    "jdks/java21".source = "${pkgs.jdk21}";
   };
 
-  
-  programs.direnv.enable = true;
-
-
-  # 3. Обычные пакеты и OBS с плагинами
+  # Обычные пакеты, OBS и Lutris с нужными зависимостями
   environment.systemPackages = with pkgs; [
     google-chrome
     fastfetch
     vscode
     git
-    
+    maven
+    gradle
+    jetbrains.idea
+
+    # Правильная системная установка Lutris через override вместо programs.lutris
+    (lutris.override {
+      extraPkgs = pkgs: with pkgs; [
+        wineWow64Packages.stable
+        winetricks
+        mangohud
+        gamemode
+        proton-ge-bin
+      ];
+    })
+
     (wrapOBS {
       plugins = with obs-studio-plugins; [
         wlrobs
@@ -33,54 +44,90 @@
     })
   ];
 
-  # 4. Ваши настройки AppImage и nix-ld (оставлены без изменений, они написаны верно)
-  programs.appimage = {
-    enable = true;
-    binfmt = true;
-    package = pkgs.appimage-run.override {
-      extraPkgs = pkgs: with pkgs; [
+  # Системные модули программ
+  programs = {
+    firefox.enable = true;
+
+    steam = {
+      enable = true;
+      remotePlay.openFirewall = true;
+      localNetworkGameTransfers.openFirewall = true;
+    };
+
+    gamemode.enable = true;
+
+    java = {
+      enable = true;
+      package = pkgs.jdk21;
+    };
+
+    direnv.enable = true;
+
+    appimage = {
+      enable = true;
+      binfmt = true;
+      package = pkgs.appimage-run.override {
+        extraPkgs = pkgs: with pkgs; [
+          libxkbcommon
+          wayland
+          vulkan-loader
+          libGL
+          fontconfig
+          freetype
+        ];
+      };
+    };
+
+    nix-ld = {
+      enable = true;
+      libraries = with pkgs; [
+        # Базовые библиотеки
+        glib
+        gtk3
+        nss
+        nspr
+        atk
+        at-spi2-atk
+        cups
+        dbus
+        expat
+        libdrm
+        libgbm
         libxkbcommon
-        wayland
-        vulkan-loader
+        pango
+        cairo
+        alsa-lib
+        mesa
         libGL
-        fontconfig
-        freetype
+        vulkan-loader
+        wayland
+        systemd
+        libepoxy
+        libx11
+        libxcomposite
+        libxdamage
+        libxext
+        libxfixes
+        libxrandr
+        libxcb
+        libxshmfence
+
+        # Библиотеки для Minecraft (LWJGL и звук)
+        glfw
+        openal
+        flite
+        udev
+        stdenv.cc.cc.lib
+        xorg.libXcursor
+        xorg.libXxf86vm
+        xorg.libXrender
+        xorg.libXtst
+        xorg.libXi
       ];
     };
   };
 
-  programs.nix-ld = {
-    enable = true;
-    libraries = with pkgs; [
-      glib
-      gtk3
-      nss
-      nspr
-      atk
-      at-spi2-atk
-      cups
-      dbus
-      expat
-      libdrm
-      libgbm
-      libxkbcommon
-      pango
-      cairo
-      alsa-lib
-      mesa
-      libGL
-      vulkan-loader
-      wayland
-      systemd
-      libepoxy
-      libx11
-      libxcomposite
-      libxdamage
-      libxext
-      libxfixes
-      libxrandr
-      libxcb
-      libxshmfence
-    ];
+  environment.variables = {
+    _JAVA_OPTIONS = "-Dawt.useSystemAAFontSettings=lcd";
   };
 }
