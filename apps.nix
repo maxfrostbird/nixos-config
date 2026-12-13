@@ -118,11 +118,11 @@
         flite
         udev
         stdenv.cc.cc.lib
-        xorg.libXcursor
-        xorg.libXxf86vm
-        xorg.libXrender
-        xorg.libXtst
-        xorg.libXi
+        libXcursor
+        libXxf86vm
+        libXrender
+        libXtst
+        libXi
       ];
     };
   };

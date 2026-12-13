@@ -26,4 +26,17 @@
         # If you want to use JACK applications, uncomment this
         # jack.enable = true;
     };
+
+    environment.systemPackages = with pkgs; [
+        darkly
+    ];
+
+    qt = {
+        enable = true;
+        platformTheme = "kde";
+    };
+
+    environment.sessionVariables = {
+        QT_PLUGIN_PATH = "/run/current-system/sw/lib/qt-6/plugins";
+    };
 }
