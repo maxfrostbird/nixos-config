@@ -17,6 +17,14 @@
       ./vpn.nix
     ];
 
+  # Стабильное LTS-ядро (вместо экспериментального 6.18.63)
+  boot.kernelPackages = pkgs.linuxPackages_6_12;
+
+  # Фикс C-states для Ryzen 5 2600 (убирает случайные SIGSEGV в браузерах)
+  boot.kernelParams = [
+    "processor.max_cstate=1"
+  ];
+
   # отключение сна
   systemd.targets.sleep.enable = false;
   
