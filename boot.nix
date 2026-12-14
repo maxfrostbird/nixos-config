@@ -2,23 +2,23 @@
 
 {
   boot = {
+    initrd = {
+      systemd.tpm2.enable = false;
+    };
+
+    blacklistedKernelModules = [ "tpm_crb" "tpm_tis" ]; # Полностью отключает драйверы TPM
+
     # Включаем Plymouth и выбираем тему с поддержкой логотипа материнской платы
     plymouth = {
       enable = true;
       theme = "bgrt"; # Стандартная тема, которая берет логотип ASRock из BIOS и добавляет спиннер
     };
 
-    # Стабильное LTS-ядро (вместо экспериментального 6.18.63)
-    kernelPackages = pkgs.linuxPackages_6_12;
-
     # Скрываем сообщения systemd и ядра во время загрузки
     consoleLogLevel = 0;
 
-
-    initrd = {
-      verbose = false;
-      systemd.tpm2.enable = false;
-    };
+    # Стабильное LTS-ядро (вместо экспериментального 6.18.63)
+    kernelPackages = pkgs.linuxPackages_6_12;
 
     kernelParams = [
       "quiet"
