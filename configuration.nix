@@ -7,6 +7,7 @@
 {
   imports =
     [ # Include the results of the hardware scan.
+      ./boot.nix
       ./hardware-configuration.nix
       ./desktop.nix
       ./drivers.nix
@@ -17,26 +18,11 @@
       ./vpn.nix
     ];
 
-  # Стабильное LTS-ядро (вместо экспериментального 6.18.63)
-  boot.kernelPackages = pkgs.linuxPackages_6_12;
-
-  # Фикс C-states для Ryzen 5 2600 (убирает случайные SIGSEGV в браузерах)
-  boot.kernelParams = [
-    "processor.max_cstate=1"
-  ];
-
   # отключение сна
   systemd.targets.sleep.enable = false;
   
   # Отключает ожидание /dev/tpmrm0 на основном этапе загрузки (Stage 2)
   systemd.tpm2.enable = false;
-
-  # Если используется systemd в initrd (Stage 1), отключите TPM и там
-  boot.initrd.systemd.tpm2.enable = false;
-
-  # Загрузчик
-  boot.loader.systemd-boot.enable = true;
-  boot.loader.efi.canTouchEfiVariables = true;
 
   # Часы и сеть
   networking.hostName = "nixos"; # Define your hostname.
