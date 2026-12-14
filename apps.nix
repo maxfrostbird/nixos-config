@@ -7,6 +7,9 @@
   # Включение демона LACT
   services.lact.enable = true;
 
+  # Включение Flatpak
+  services.flatpak.enable = true;
+
   # Постоянные пути для разных версий Java (для Legacy Launcher и Minecraft)
   environment.etc = {
     "jdks/java8".source = "${pkgs.jdk8}";
