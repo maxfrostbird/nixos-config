@@ -40,7 +40,7 @@ case "${1:-rebuild}" in
     clean
     ;;
   *)
-    echo "Использование: $0 [rebuild|clean|all]"
+    echo "Использование: $0 [rebuild|clean|cleanall|all]"
     echo "  rebuild — пересобрать систему (по умолчанию)"
     echo "  clean   — очистить /nix/store"
     echo "  cleanall   — удалить старые поколения и очистить /nix/store"
