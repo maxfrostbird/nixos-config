@@ -25,7 +25,7 @@
     git
     maven
     gradle
-    jetbrains.idea
+    # jetbrains.idea
 
     # Правильная системная установка Lutris через override вместо programs.lutris
     (lutris.override {
