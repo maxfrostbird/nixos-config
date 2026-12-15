@@ -27,5 +27,6 @@
   # Перевод Chrome, VS Code и OBS в нативный режим Wayland
   environment.sessionVariables = {
     NIXOS_OZONE_WL = "1";
+    POWERDEVIL_NO_DDCUTIL = "1"; # Убирает 73-секундное ожидание шины I2C двух мониторов
   };
 }
