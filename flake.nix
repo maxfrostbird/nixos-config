@@ -10,11 +10,11 @@
     nixosConfigurations.nixos = nixpkgs.lib.nixosSystem {
       system = "x86_64-linux";
       modules = [
-        ({ system, ... }: {
+        ({ pkgs, ... }: {
           nixpkgs.overlays = [
             (final: prev: {
               kdePackages = (import nixpkgs-kde {
-                inherit system;
+                system = pkgs.stdenv.hostPlatform.system;
                 config.allowUnfree = true;
               }).kdePackages;
             })
