@@ -4,20 +4,18 @@
   boot = {
     initrd = {
       systemd.tpm2.enable = false;
+      # Загружаем модули NVIDIA до старта Plymouth
+      kernelModules = [ "nvidia" "nvidia_modeset" "nvidia_uvm" "nvidia_drm" ];
     };
 
-    blacklistedKernelModules = [ "tpm_crb" "tpm_tis" ]; # Полностью отключает драйверы TPM
+    blacklistedKernelModules = [ "tpm_crb" "tpm_tis" ];
 
-    # Включаем Plymouth и выбираем тему с поддержкой логотипа материнской платы
     plymouth = {
       enable = true;
-      theme = "bgrt"; # Стандартная тема, которая берет логотип ASRock из BIOS и добавляет спиннер
+      theme = "bgrt";
     };
 
-    # Скрываем сообщения systemd и ядра во время загрузки
     consoleLogLevel = 0;
-
-    # Стабильное LTS-ядро (вместо экспериментального 6.18.63)
     kernelPackages = pkgs.linuxPackages_6_12;
 
     kernelParams = [
@@ -28,11 +26,12 @@
       "rd.systemd.show_status=false"
       "rd.udev.log_level=3"
       "udev.log_priority=3"
-      "processor.max_cstate=1" # Фикс C-states для Ryzen 5 2600 (убирает случайные SIGSEGV в браузерах)
+      "processor.max_cstate=1"
+      "nvidia-drm.fbdev=1" # Плавная передача экрана от Plymouth к Wayland на NVIDIA 580
     ];
 
     loader = {
-      systemd-boot.enable = true; # Настройка загрузчика (для systemd-boot) 
+      systemd-boot.enable = true;
       efi.canTouchEfiVariables = true;
       timeout = 0;
     };
