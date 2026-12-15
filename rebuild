@@ -13,12 +13,17 @@ rebuild() {
 }
 
 clean() {
+  echo "▶ Сборка и удаление мусора..."
+  sudo nix-collect-garbage
+  nix-collect-garbage
+}
+
+cleanall() {
   echo "▶ Удаление старых поколений и сборка мусора..."
   sudo nix-collect-garbage -d
   nix-collect-garbage -d
-  echo "▶ Обновление меню загрузчика..."
-  sudo /run/current-system/bin/switch-to-configuration boot
 }
+
 
 case "${1:-rebuild}" in
   rebuild)
@@ -27,6 +32,9 @@ case "${1:-rebuild}" in
   clean)
     clean
     ;;
+  cleanall)
+    cleanall
+    ;;
   all)
     rebuild
     clean
@@ -34,7 +42,8 @@ case "${1:-rebuild}" in
   *)
     echo "Использование: $0 [rebuild|clean|all]"
     echo "  rebuild — пересобрать систему (по умолчанию)"
-    echo "  clean   — удалить старые поколения и очистить /nix/store"
+    echo "  clean   — очистить /nix/store"
+    echo "  cleanall   — удалить старые поколения и очистить /nix/store"
     echo "  all     — пересобрать систему и затем очистить мусор"
     exit 1
     ;;
