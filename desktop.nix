@@ -24,6 +24,11 @@
         };
     };
 
+    xdg.portal = {
+        enable = true;
+        extraPortals = [ pkgs.kdePackages.xdg-desktop-portal-kde ];
+    };
+
     security = {
         rtkit.enable = true;
         polkit.enable = true;
