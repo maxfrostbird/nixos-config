@@ -7,21 +7,21 @@
     fsType = "ext4";
     options = [
       "nofail"
-      "x-systemd.automount"
+      "x-systemd.device-timeout=3s"
     ];
   };
 
   # Раздел "Закачки" (NTFS)
   fileSystems."/media/chuangzeng/Downloads" = {
     device = "/dev/disk/by-uuid/18B45DC0B45DA154";
-    fsType = "ntfs3"; # быстрый драйвер ядра (если возникнут проблемы, замените на "ntfs")
+    fsType = "ntfs3";
     options = [
-      "uid=1000" # ваш пользователь (проверьте командой id)
-      "gid=100"  # группа users
+      "uid=1000"
+      "gid=100"
       "dmask=022"
       "fmask=133"
       "nofail"
-      "x-systemd.automount"
+      "x-systemd.device-timeout=3s"
     ];
   };
 
@@ -35,7 +35,7 @@
       "dmask=022"
       "fmask=133"
       "nofail"
-      "x-systemd.automount"
+      "x-systemd.device-timeout=3s"
     ];
   };
 }
