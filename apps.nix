@@ -25,6 +25,7 @@
     git
     maven
     gradle
+    vlc
     # jetbrains.idea
 
     # Правильная системная установка Lutris через override вместо programs.lutris
