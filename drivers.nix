@@ -22,8 +22,6 @@
   # Активируем драйвер NVIDIA
   services.xserver.videoDrivers = [ "nvidia" ];
 
-  
-
   # Перевод Chrome, VS Code и OBS в нативный режим Wayland
   environment.sessionVariables = {
     NIXOS_OZONE_WL = "1";

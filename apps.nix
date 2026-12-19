@@ -19,13 +19,13 @@
 
   # Обычные пакеты, OBS и Lutris с нужными зависимостями
   environment.systemPackages = with pkgs; [
-    google-chrome
-    fastfetch
-    vscode
-    git
+    google-chrome # Google Chrome
+    fastfetch # он же neofetch
+    vscode # Visual Studio Code
+    git # Git
     maven
     gradle
-    vlc
+    vlc # VLC
     # jetbrains.idea
 
     # Правильная системная установка Lutris через override вместо programs.lutris
@@ -38,7 +38,8 @@
         proton-ge-bin
       ];
     })
-
+    
+    # установка OBS Studio
     (wrapOBS {
       plugins = with obs-studio-plugins; [
         wlrobs
@@ -50,16 +51,20 @@
 
   # Системные модули программ
   programs = {
+    # Firefox
     firefox.enable = true;
+    
+    # Gamemode
+    gamemode.enable = true;
 
+    # Steam
     steam = {
       enable = true;
       remotePlay.openFirewall = true;
       localNetworkGameTransfers.openFirewall = true;
     };
 
-    gamemode.enable = true;
-
+    # Java
     java = {
       enable = true;
       package = pkgs.jdk21;

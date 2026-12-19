@@ -1,6 +1,7 @@
 { config, pkgs, ... }:
 
 {
+  # подключаем Bluetooth
   hardware.bluetooth = {
     enable = true;
     powerOnBoot = true;

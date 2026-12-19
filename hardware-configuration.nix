@@ -8,26 +8,31 @@
     [ (modulesPath + "/installer/scan/not-detected.nix")
     ];
 
+  # подключение модулей для AMD при загрузке
   boot.initrd.availableKernelModules = [ "xhci_pci" "ahci" "usbhid" "usb_storage" "sd_mod" ];
   boot.initrd.kernelModules = [ ];
   boot.kernelModules = [ "kvm-amd" ];
   boot.extraModulePackages = [ ];
 
-  fileSystems."/" =
-    { device = "/dev/disk/by-uuid/91a057ae-e5bf-4895-927d-e62a67144aef";
-      fsType = "ext4";
-    };
+  # подключение раздела файлового корня
+  fileSystems."/" = {
+    device = "/dev/disk/by-uuid/91a057ae-e5bf-4895-927d-e62a67144aef";
+    fsType = "ext4";
+  };
 
-  fileSystems."/boot" =
-    { device = "/dev/disk/by-uuid/815A-F29C";
-      fsType = "vfat";
-      options = [ "fmask=0077" "dmask=0077" ];
-    };
+  # подключение раздела /boot
+  fileSystems."/boot" = { 
+    device = "/dev/disk/by-uuid/815A-F29C";
+    fsType = "vfat";
+    options = [ "fmask=0077" "dmask=0077" ];
+  };
 
-  swapDevices =
-    [ { device = "/dev/disk/by-uuid/e8b64e72-8cd2-4993-8daf-f05b1af0f6c1"; }
-    ];
+  # включение swap-памяти
+  swapDevices = [{ 
+    device = "/dev/disk/by-uuid/e8b64e72-8cd2-4993-8daf-f05b1af0f6c1"; 
+  }];
 
+  # подключение пакетов для процессора AMD
   nixpkgs.hostPlatform = lib.mkDefault "x86_64-linux";
   hardware.cpu.amd.updateMicrocode = lib.mkDefault config.hardware.enableRedistributableFirmware;
 }

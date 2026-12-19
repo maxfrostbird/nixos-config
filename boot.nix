@@ -2,20 +2,24 @@
 
 {
   boot = {
+    # ОТКЛЮЧЕНИЕ ОЖИДАНИЯ /dev/tpmrm0 - для ускорения загрузки
+    systemd.tpm2.enable = false;
     initrd = {
       systemd.tpm2.enable = false;
     };
 
+    # черный список с модулями 
     blacklistedKernelModules = [ "tpm_crb" "tpm_tis" ];
 
+    # включение загрузочной заставки Plymouth
     plymouth = {
       enable = true;
       theme = "bgrt"; # Логотип ASRock из BIOS + крутящийся спиннер
     };
-
     consoleLogLevel = 0;
-    kernelPackages = pkgs.linuxPackages_6_12;
 
+    # настройки ядра
+    kernelPackages = pkgs.linuxPackages_6_12;
     kernelParams = [
       "quiet"
       "splash"
@@ -28,6 +32,7 @@
       "processor.max_cstate=1"
     ];
 
+    # загрузчик
     loader = {
       systemd-boot.enable = true;
       efi.canTouchEfiVariables = true;

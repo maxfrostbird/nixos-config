@@ -18,16 +18,17 @@
       ./vpn.nix
     ];
 
-  # отключение сна
+  # ОТКЛЮЧЕНИЕ СНА
   systemd.targets.sleep.enable = false;
-  
-  # Отключает ожидание /dev/tpmrm0 на основном этапе загрузки (Stage 2)
-  systemd.tpm2.enable = false;
 
-  # Часы и сеть
-  networking.hostName = "nixos"; # Define your hostname.
-  networking.networkmanager.enable = true;
+  # ЧАСЫ И СЕТЬ
+  # - Имя хоста
+  networking.hostName = "nixos";
+  # - Включение менеджера сети
+  networking.networkmanager.enable = true; 
+  # - Автоматическое определение USB устройств
   hardware.usb-modeswitch.enable = true;
+  # - Часовой пояс
   time.timeZone = "Europe/Moscow";
 
   # Локализация
@@ -44,6 +45,8 @@
     LC_TIME = "ru_RU.UTF-8";
   };
 
+  # разрешение проприетарных программ
   nixpkgs.config.allowUnfree = true;
+  # версия системы
   system.stateVersion = "26.05";
 }

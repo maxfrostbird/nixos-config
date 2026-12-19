@@ -1,6 +1,7 @@
 { config, pkgs, ... }:
 
 {
+  # подключение пакетов для TUN
   environment.systemPackages = with pkgs; [
     v2rayn
     xray
@@ -10,8 +11,10 @@
     openvpn
   ];
 
+  # смягчение проверки фаервола
   networking.firewall.checkReversePath = "loose";
 
+  # Подключаем плагин для VPN
   networking.networkmanager.plugins = [
     pkgs.networkmanager-openvpn
   ];
