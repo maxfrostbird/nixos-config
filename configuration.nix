@@ -5,8 +5,9 @@
 { config, pkgs, ... }:
 
 {
+  # подключаемые файлы конфигурации
   imports =
-    [ # Include the results of the hardware scan.
+    [
       ./boot.nix
       ./hardware-configuration.nix
       ./desktop.nix
