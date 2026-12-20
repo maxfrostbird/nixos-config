@@ -47,6 +47,8 @@
 
   # разрешение проприетарных программ
   nixpkgs.config.allowUnfree = true;
+  # включение flake на постоянной основе
+  nix.settings.experimental-features = [ "nix-command" "flakes" ];
   # версия системы
   system.stateVersion = "26.05";
 }
