@@ -28,4 +28,9 @@
         enable = true;
         extraPortals = [ pkgs.kdePackages.xdg-desktop-portal-kde ];
     };
+
+    environment.systemPackages = with pkgs; [
+        kdePackages.qtstyleplugin-kvantum
+        libsForQt5.qtstyleplugin-kvantum
+    ];
 }
