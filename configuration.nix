@@ -54,9 +54,14 @@
   };
 
   # консоль и связка с fish
-  environment.systemPackages = with pkgs; [
-    alacritty
-  ];
+  environment = {
+    systemPackages = with pkgs; [
+      alacritty
+    ];
+    sessionVariables = {
+      TERMINAL = "alacritty";
+    };
+  };.
   programs.fish.enable = true;
 
   # разрешение проприетарных программ
