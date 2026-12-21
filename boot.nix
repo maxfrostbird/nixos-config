@@ -3,7 +3,6 @@
 {
   boot = {
     # ОТКЛЮЧЕНИЕ ОЖИДАНИЯ /dev/tpmrm0 - для ускорения загрузки
-    systemd.tpm2.enable = false;
     initrd = {
       systemd.tpm2.enable = false;
     };
