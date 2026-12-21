@@ -15,6 +15,7 @@
       ./disks.nix
       ./users.nix
       ./apps.nix
+      ./cleanup.nix # NEW
       ./bluetooth.nix
       ./vpn.nix
     ];
@@ -45,6 +46,18 @@
     LC_TELEPHONE = "ru_RU.UTF-8";
     LC_TIME = "ru_RU.UTF-8";
   };
+
+  # включение polkit и rtkit
+  security = {
+    rtkit.enable = true;
+    polkit.enable = true;
+  };
+
+  # консоль и связка с fish
+  environment.systemPackages = with pkgs; [
+    alacritty
+  ];
+  programs.fish.enable = true;
 
   # разрешение проприетарных программ
   nixpkgs.config.allowUnfree = true;
