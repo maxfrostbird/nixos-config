@@ -57,6 +57,8 @@
   environment = {
     systemPackages = with pkgs; [
       alacritty
+      fastfetch # он же neofetch
+      starship
     ];
     sessionVariables = {
       TERMINAL = "alacritty";

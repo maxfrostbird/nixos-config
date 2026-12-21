@@ -20,7 +20,6 @@
   # Обычные пакеты, OBS и Lutris с нужными зависимостями
   environment.systemPackages = with pkgs; [
     google-chrome # Google Chrome
-    fastfetch # он же neofetch
     vscode # Visual Studio Code
     git # Git
     maven
