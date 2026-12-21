@@ -12,6 +12,9 @@
     flatpak.enable = true;
   };
 
+  # Virtualbox
+  virtualisation.virtualbox.host.enable = true;
+
   environment = {
     # Постоянные пути для разных версий Java (для Legacy Launcher и Minecraft)
     etc = {
@@ -50,7 +53,7 @@
         ];
       })
     ];
-    
+
     variables = {
       _JAVA_OPTIONS = "-Dawt.useSystemAAFontSettings=lcd";
     };
