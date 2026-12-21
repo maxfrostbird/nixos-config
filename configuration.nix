@@ -61,7 +61,7 @@
     sessionVariables = {
       TERMINAL = "alacritty";
     };
-  };.
+  };
   programs.fish.enable = true;
 
   # разрешение проприетарных программ
