@@ -6,19 +6,25 @@
 
 {
   # подключаемые файлы конфигурации
-  imports =
-    [
-      ./boot.nix
-      ./hardware-configuration.nix
-      ./desktop.nix
-      ./drivers.nix
-      ./disks.nix
-      ./users.nix
-      ./apps.nix
-      ./cleanup.nix # NEW
-      ./bluetooth.nix
-      ./vpn.nix
-    ];
+  imports = [
+    # Для запуска
+    ./boot.nix
+
+    # Для устройств
+    ./hardware/hardware-configuration.nix
+    ./hardware/disks.nix
+    ./hardware/drivers.nix
+    ./hardware/bluetooth.nix
+
+    # Для десктопа
+    ./desktop/desktop.nix
+    ./desktop/users.nix
+    ./desktop/cleanup.nix
+    ./desktop/vpn.nix
+    
+    # Для приложений
+    ./software/apps.nix
+  ];
 
   # ОТКЛЮЧЕНИЕ СНА
   systemd.targets.sleep.enable = false;
