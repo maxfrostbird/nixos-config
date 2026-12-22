@@ -7,6 +7,8 @@
     fsType = "ext4";
     options = [
       "nofail"
+      "noauto"
+      "x-systemd.automount"
       "x-systemd.device-timeout=3s"
     ];
   };
