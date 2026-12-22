@@ -8,8 +8,6 @@
     noCheck = true;
     options = [
       "nofail"
-      "noauto"
-      "x-systemd.automount"
       "x-systemd.device-timeout=3s"
     ];
   };
