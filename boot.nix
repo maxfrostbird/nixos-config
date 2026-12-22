@@ -27,15 +27,17 @@
       "rd.systemd.show_status=false"
       "rd.udev.log_level=3"
       "udev.log_priority=3"
-      "plymouth.use-simpledrm" # Ключевой флаг: заставляет Plymouth рисовать поверх логотипа UEFI без конфликта с NVIDIA
+      "plymouth.use-simpledrm"
       "processor.max_cstate=1"
+      "systemd.mask=tpm2.target"
+      "systemd.mask=dev-tpmrm0.device"
     ];
 
     # загрузчик
     loader = {
       systemd-boot.enable = true;
       efi.canTouchEfiVariables = true;
-      timeout = 3;
+      timeout = 0;
     };
   };
 }
