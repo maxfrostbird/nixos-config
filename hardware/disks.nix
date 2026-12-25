@@ -22,6 +22,7 @@
       "gid=100"
       "dmask=022"
       "fmask=133"
+      "force"
       "nofail"
       "x-systemd.device-timeout=3s"
     ];
@@ -37,6 +38,7 @@
       "gid=100"
       "dmask=022"
       "fmask=133"
+      "force"
       "nofail"
       "x-systemd.device-timeout=3s"
     ];
