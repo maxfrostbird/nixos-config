@@ -70,6 +70,8 @@
       ripgrep
       fd
       nerd-fonts.jetbrains-mono
+      gcc          # компилятор Си для сборки парсеров Treesitter
+      tree-sitter  # утилита для парсеров подсветки синтаксиса
     ];
     sessionVariables = {
       TERMINAL = "alacritty";
