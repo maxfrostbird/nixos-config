@@ -66,6 +66,10 @@
       fastfetch # он же neofetch
       starship
       vim
+      neovim
+      ripgrep
+      fd
+      nerd-fonts.jetbrains-mono
     ];
     sessionVariables = {
       TERMINAL = "alacritty";
