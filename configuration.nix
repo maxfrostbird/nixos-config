@@ -65,6 +65,7 @@
       alacritty
       fastfetch # он же neofetch
       starship
+      vim
     ];
     sessionVariables = {
       TERMINAL = "alacritty";
