@@ -12,8 +12,19 @@
     flatpak.enable = true;
   };
 
-  # Virtualbox
-  virtualisation.virtualbox.host.enable = true;
+  virtualisation = {
+      # Virtualbox
+    virtualbox.host.enable = true;
+    # установка Qemu
+    # Включаем виртуализацию и Virt-Manager
+    libvirtd = {
+      enable = true;
+      qemu.vhostUserPackages = with pkgs; [ virtiofsd ]; # для общих папок
+    };
+    spiceUSBRedirection.enable = true; # для проброса USB
+  };
+  
+  
 
   environment = {
     # Постоянные пути для разных версий Java (для Legacy Launcher и Minecraft)
@@ -33,7 +44,6 @@
       gradle
       vlc # VLC
       dosbox-staging
-      qemu
 
       # Правильная системная установка Lutris через override вместо programs.lutris
       (lutris.override {
@@ -60,10 +70,10 @@
       _JAVA_OPTIONS = "-Dawt.useSystemAAFontSettings=lcd";
     };
   };
-  
 
   # Системные модули программ
   programs = {
+    virt-manager.enable = true;
     # Firefox
     firefox.enable = true;
     
