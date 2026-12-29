@@ -21,6 +21,7 @@
       "jdks/java8".source = "${pkgs.jdk8}";
       "jdks/java17".source = "${pkgs.jdk17}";
       "jdks/java21".source = "${pkgs.jdk21}";
+      "jdks/java25".source = "${pkgs.jdk25}";
     };
 
     # Обычные пакеты, OBS и Lutris с нужными зависимостями
