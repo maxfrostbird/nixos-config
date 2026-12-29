@@ -32,7 +32,8 @@
       maven
       gradle
       vlc # VLC
-      # jetbrains.idea
+      dosbox-staging
+      qemu
 
       # Правильная системная установка Lutris через override вместо programs.lutris
       (lutris.override {
