@@ -22,8 +22,10 @@
     ./desktop/cleanup.nix
     ./desktop/vpn.nix
     
-    # Для приложений
-    ./software/apps.nix
+    # Для приложений, системных пакетов и программ
+    ./software/services.nix
+    ./software/packages.nix
+    ./software/programs.nix
   ];
 
   # ОТКЛЮЧЕНИЕ СНА
